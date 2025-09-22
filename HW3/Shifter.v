@@ -1,0 +1,30 @@
+module Shifter (
+    result,
+    leftRight,
+    shamt,
+    sftSrc
+);
+
+  //I/O ports
+  output [32-1:0] result;
+
+  input leftRight;
+  input [5-1:0] shamt;
+  input [32-1:0] sftSrc;
+
+  //Internal Signals
+  wire [32-1:0] result;
+
+  //Main function
+  /*your code here*/
+    reg [32-1:0] tresult;
+always@(leftRight or sftSrc or shamt)
+begin
+  case(leftRight)
+    1: tresult = (sftSrc >> shamt);
+    0: tresult = (sftSrc << shamt);
+  endcase
+end
+  assign result=tresult;
+
+endmodule

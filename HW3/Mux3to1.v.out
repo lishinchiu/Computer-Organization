@@ -1,0 +1,50 @@
+#! /c/Source/iverilog-install/bin/vvp
+:ivl_version "12.0 (devel)" "(s20150603-1110-g18392a46)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision + 0;
+:vpi_module "C:\iverilog\lib\ivl\system.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_sys.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_textio.vpi";
+:vpi_module "C:\iverilog\lib\ivl\v2005_math.vpi";
+:vpi_module "C:\iverilog\lib\ivl\va_math.vpi";
+S_000001bde7e06930 .scope module, "Mux3to1" "Mux3to1" 2 1;
+ .timescale 0 0;
+    .port_info 0 /INPUT 2 "data0_i";
+    .port_info 1 /INPUT 2 "data1_i";
+    .port_info 2 /INPUT 2 "data2_i";
+    .port_info 3 /INPUT 2 "select_i";
+    .port_info 4 /OUTPUT 2 "data_o";
+P_000001bde7e55870 .param/l "size" 0 2 9, +C4<00000000000000000000000000000000>;
+L_000001bde7e9fc28 .functor BUFT 1, C4<00>, C4<0>, C4<0>, C4<0>;
+v000001bde7e06ac0_0 .net/2u *"_ivl_0", 1 0, L_000001bde7e9fc28;  1 drivers
+v000001bde7e06b60_0 .net *"_ivl_10", 0 0, L_000001bde7e50fe0;  1 drivers
+L_000001bde7e9fd00 .functor BUFT 1, C4<00>, C4<0>, C4<0>, C4<0>;
+v000001bde7e06c00_0 .net/2u *"_ivl_12", 1 0, L_000001bde7e9fd00;  1 drivers
+v000001bde7e06ca0_0 .net *"_ivl_14", 1 0, L_000001bde7e511c0;  1 drivers
+v000001bde7e06d40_0 .net *"_ivl_16", 1 0, L_000001bde7e516c0;  1 drivers
+v000001bde7e0b960_0 .net *"_ivl_2", 0 0, L_000001bde7e50e00;  1 drivers
+L_000001bde7e9fc70 .functor BUFT 1, C4<01>, C4<0>, C4<0>, C4<0>;
+v000001bde7e0ba00_0 .net/2u *"_ivl_4", 1 0, L_000001bde7e9fc70;  1 drivers
+v000001bde7e0baa0_0 .net *"_ivl_6", 0 0, L_000001bde7e51120;  1 drivers
+L_000001bde7e9fcb8 .functor BUFT 1, C4<10>, C4<0>, C4<0>, C4<0>;
+v000001bde7e0bb40_0 .net/2u *"_ivl_8", 1 0, L_000001bde7e9fcb8;  1 drivers
+o000001bde7e57168 .functor BUFZ 2, C4<zz>; HiZ drive
+v000001bde7e50ae0_0 .net "data0_i", -1 0, o000001bde7e57168;  0 drivers
+o000001bde7e57198 .functor BUFZ 2, C4<zz>; HiZ drive
+v000001bde7e51940_0 .net "data1_i", -1 0, o000001bde7e57198;  0 drivers
+o000001bde7e571c8 .functor BUFZ 2, C4<zz>; HiZ drive
+v000001bde7e50d60_0 .net "data2_i", -1 0, o000001bde7e571c8;  0 drivers
+v000001bde7e519e0_0 .net "data_o", -1 0, L_000001bde7e514e0;  1 drivers
+o000001bde7e57228 .functor BUFZ 2, C4<zz>; HiZ drive
+v000001bde7e51080_0 .net "select_i", 1 0, o000001bde7e57228;  0 drivers
+L_000001bde7e50e00 .cmp/eq 2, o000001bde7e57228, L_000001bde7e9fc28;
+L_000001bde7e51120 .cmp/eq 2, o000001bde7e57228, L_000001bde7e9fc70;
+L_000001bde7e50fe0 .cmp/eq 2, o000001bde7e57228, L_000001bde7e9fcb8;
+L_000001bde7e511c0 .functor MUXZ 2, L_000001bde7e9fd00, o000001bde7e571c8, L_000001bde7e50fe0, C4<>;
+L_000001bde7e516c0 .functor MUXZ 2, L_000001bde7e511c0, o000001bde7e57198, L_000001bde7e51120, C4<>;
+L_000001bde7e514e0 .functor MUXZ 2, L_000001bde7e516c0, o000001bde7e57168, L_000001bde7e50e00, C4<>;
+# The file index is used to find the file name in the following table.
+:file_names 3;
+    "N/A";
+    "<interactive>";
+    "Mux3to1.v";
